@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>石砖云服务器 - 我的世界</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <!-- 配置Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            minecraft: {
+              green: '#7CFC00',
+              grass: '#228B22',
+              dirt: '#8B4513',
+              stone: '#A9A9A9',
+              obsidian: '#25292E',
+              glow: '#00FFFF',
+              blue: '#1E90FF',
+              warning: '#FF3A3A',
+              gold: '#FFD700'
+            },
+            cyber: {
+              purple: '#9D4EDD',
+              blue: '#16C1D9',
+              pink: '#FF2E93',
+              dark: '#0D1117',
+              textLight: '#F8FAFC',
+              neonPink: '#FF00FF',
+              neonYellow: '#FFFF00'
+            }
+          },
+          fontFamily: {
+            minecraft: ['"Minecraftia"', 'monospace'],
+            cyber: ['"Rajdhani"', 'sans-serif']
+          },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'float-fast': 'float 3s ease-in-out infinite',
+            'float-slow': 'float 9s ease-in-out infinite',
+            'glow': 'glow 2s ease-in-out infinite alternate',
+            'glow-warning': 'glowWarning 1s ease-in-out infinite alternate',
+            'glow-pink': 'glowPink 1.5s ease-in-out infinite alternate',
+            'glow-yellow': 'glowYellow 1.5s ease-in-out infinite alternate',
+            'spin-slow': 'spin 8s linear infinite',
+            'spin-fast': 'spin 2s linear infinite',
+            'grid-move': 'gridMove 30s linear infinite',
+            'grid-move-fast': 'gridMove 15s linear infinite',
+            'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+            'fade-in-left': 'fadeInLeft 0.8s ease-out forwards',
+            'fade-in-right': 'fadeInRight 0.8s ease-out forwards',
+            'pulse-scale': 'pulseScale 2s ease-in-out infinite',
+            'shake': 'shake 0.5s ease-in-out',
+            'bounce-slow': 'bounce 3s ease-in-out infinite',
+            'float-random': 'floatRandom 7s ease-in-out infinite',
+            'sparkle': 'sparkle 2s ease-in-out infinite',
+            'text-flicker': 'textFlicker 3s linear infinite',
+            'border-pulse': 'borderPulse 2s ease-in-out infinite',
+            'slide-in': 'slideIn 0.6s ease-out forwards',
+            'rotate-scale': 'rotateScale 3s ease-in-out infinite',
+            'color-shift': 'colorShift 8s ease-in-out infinite',
+            'wobble': 'wobble 5s ease-in-out infinite',
+            'pulse-opacity': 'pulseOpacity 3s ease-in-out infinite',
+            'float-diagonal': 'floatDiagonal 10s ease-in-out infinite'
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-10px)' }
+            },
+            floatRandom: {
+              '0%': { transform: 'translate(0, 0) rotate(0deg)' },
+              '25%': { transform: 'translate(5px, -10px) rotate(5deg)' },
+              '50%': { transform: 'translate(0, -15px) rotate(0deg)' },
+              '75%': { transform: 'translate(-5px, -10px) rotate(-5deg)' },
+              '100%': { transform: 'translate(0, 0) rotate(0deg)' }
+            },
+            floatDiagonal: {
+              '0%': { transform: 'translate(0, 0)' },
+              '25%': { transform: 'translate(10px, -10px)' },
+              '50%': { transform: 'translate(0, -20px)' },
+              '75%': { transform: 'translate(-10px, -10px)' },
+              '100%': { transform: 'translate(0, 0)' }
+            },
+            glow: {
+              '0%': { boxShadow: '0 0 5px rgba(0, 255, 255, 0.5)' },
+              '100%': { boxShadow: '0 0 20px rgba(0, 255, 255, 0.8)' }
+            },
+            glowWarning: {
+              '0%': { boxShadow: '0 0 5px rgba(255, 58, 58, 0.7)' },
+              '100%': { boxShadow: '0 0 20px rgba(255, 58, 58, 0.9)' }
+            },
+            glowPink: {
+              '0%': { boxShadow: '0 0 5px rgba(255, 0, 255, 0.7)' },
+              '100%': { boxShadow: '0 0 20px rgba(255, 0, 255, 0.9)' }
+            },
+            glowYellow: {
+              '0%': { boxShadow: '0 0 5px rgba(255, 255, 0, 0.7)' },
+              '100%': { boxShadow: '0 0 20px rgba(255, 255, 0, 0.9)' }
+            },
+            gridMove: {
+              '0%': { backgroundPosition: '0 0' },
+              '100%': { backgroundPosition: '40px 40px' }
+            },
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            },
+            fadeInLeft: {
+              '0%': { opacity: '0', transform: 'translateX(-20px)' },
+              '100%': { opacity: '1', transform: 'translateX(0)' }
+            },
+            fadeInRight: {
+              '0%': { opacity: '0', transform: 'translateX(20px)' },
+              '100%': { opacity: '1', transform: 'translateX(0)' }
+            },
+            slideIn: {
+              '0%': { opacity: '0', transform: 'translateY(30px) scale(0.95)' },
+              '70%': { opacity: '0.8', transform: 'translateY(-5px) scale(1.02)' },
+              '100%': { opacity: '1', transform: 'translateY(0) scale(1)' }
+            },
+            pulseScale: {
+              '0%, 100%': { transform: 'scale(1)' },
+              '50%': { transform: 'scale(1.05)' }
+            },
+            rotateScale: {
+              '0%, 100%': { transform: 'rotate(0deg) scale(1)' },
+              '25%': { transform: 'rotate(5deg) scale(1.05)' },
+              '50%': { transform: 'rotate(0deg) scale(1)' },
+              '75%': { transform: 'rotate(-5deg) scale(0.95)' }
+            },
+            shake: {
+              '0%, 100%': { transform: 'translateX(0)' },
+              '25%': { transform: 'translateX(-5px)' },
+              '75%': { transform: 'translateX(5px)' }
+            },
+            sparkle: {
+              '0%, 100%': { opacity: '0.3' },
+              '50%': { opacity: '1' }
+            },
+            textFlicker: {
+              '0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100%': { opacity: '1' },
+              '20%, 21.999%, 63%, 63.999%, 65%, 69.999%': { opacity: '0.6' }
+            },
+            borderPulse: {
+              '0%': { borderColor: 'rgba(0, 255, 255, 0.3)' },
+              '50%': { borderColor: 'rgba(0, 255, 255, 0.8)' },
+              '100%': { borderColor: 'rgba(0, 255, 255, 0.3)' }
+            },
+            colorShift: {
+              '0%': { filter: 'hue-rotate(0deg)' },
+              '50%': { filter: 'hue-rotate(180deg)' },
+              '100%': { filter: 'hue-rotate(360deg)' }
+            },
+            wobble: {
+              '0%, 100%': { transform: 'rotate(0deg)' },
+              '25%': { transform: 'rotate(2deg)' },
+              '75%': { transform: 'rotate(-2deg)' }
+            },
+            pulseOpacity: {
+              '0%, 100%': { opacity: '0.7' },
+              '50%': { opacity: '1' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- 自定义工具类 -->
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .text-shadow-cyber {
+        text-shadow: 0 0 5px #00FFFF, 0 0 10px #00FFFF;
+      }
+      .text-shadow-warning {
+        text-shadow: 0 0 5px #FF3A3A, 0 0 10px #FF3A3A;
+      }
+      .text-shadow-pink {
+        text-shadow: 0 0 5px #FF00FF, 0 0 10px #FF00FF;
+      }
+      .text-shadow-yellow {
+        text-shadow: 0 0 5px #FFFF00, 0 0 10px #FFFF00;
+      }
+      .text-shadow-minecraft {
+        text-shadow: 2px 2px 0 #333;
+      }
+      .blocky-border {
+        clip-path: polygon(
+          0% 4px, 4px 4px, 4px 0%, calc(100% - 4px) 0%, calc(100% - 4px) 4px, 
+          100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), 
+          calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0% calc(100% - 4px)
+        );
+      }
+      .pixel-corners {
+        clip-path: polygon(
+          0% 8px, 8px 8px, 8px 0%, calc(100% - 8px) 0%, calc(100% - 8px) 8px, 
+          100% 8px, 100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), 
+          calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 8px), 0% calc(100% - 8px)
+        );
+      }
+      .noise-bg {
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.1'/%3E%3C/svg%3E");
+      }
+      .cyber-grid {
+        background-size: 40px 40px;
+        background-image: 
+          linear-gradient(to right, rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+      }
+      .animate-on-scroll {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+      }
+      .animate-on-scroll.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .particle {
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .floating-item {
+        position: absolute;
+        pointer-events: none;
+        z-index: 0;
+      }
+    }
+  </style>
+  
+  <!-- 字体引入 -->
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'Minecraftia';
+      src: url('https://cdn.jsdelivr.net/npm/minecraft-font@1.0.0/minecraftia.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/npm/minecraft-font@1.0.0/minecraftia.woff') format('woff');
+      font-weight: normal;
+      font-style: normal;
+    }
+    
+    /* 方块旋转彩蛋样式 */
+    .hidden-block {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      opacity: 0;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      z-index: 10;
+    }
+    
+    .hidden-block:hover {
+      transform: scale(1.5) rotate(30deg);
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+    }
+    
+    /* 滚动条样式 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: #0D1117;
+      border: 1px solid rgba(0, 255, 255, 0.3);
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 255, 255, 0.5);
+      border: 1px solid rgba(0, 255, 255, 0.8);
+      box-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 255, 255, 0.8);
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
+    }
+    
+    /* 方块破碎效果 */
+    @keyframes breakBlock {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.8) rotate(20deg); opacity: 0.8; }
+      100% { transform: scale(0); opacity: 0; }
+    }
+    
+    .break-animation {
+      animation: breakBlock 0.5s forwards;
+    }
+    
+    /* 通知弹窗动画 */
+    @keyframes popIn {
+      0% { transform: scale(0) rotate(0deg); opacity: 0; }
+      70% { transform: scale(1.2) rotate(10deg); }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    
+    .pop-in {
+      animation: popIn 0.4s forwards;
+    }
+    
+    /* 方块颜色类 */
+    .block-dirt { background-color: #8B4513; }
+    .block-stone { background-color: #A9A9A9; }
+    .block-grass { background-color: #228B22; }
+    .block-wood { background-color: #DEB887; }
+    .block-gold { background-color: #FFD700; }
+    .block-diamond { background-color: #B9F2FF; }
+    .block-redstone { background-color: #FF0000; }
+    .block-nether { background-color: #70161E; }
+    .block-end { background-color: #3B0F55; }
+    
+    /* 按钮悬停效果 */
+    .btn-hover-effect {
+      transition: all 0.3s ease;
+    }
+    
+    .btn-hover-effect:hover {
+      transform: translateY(-3px) scale(1.03);
+    }
+    
+    /* 背景装饰动画 */
+    .bg-decor {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.2;
+      z-index: 0;
+    }
+    
+    /* 文字流光效果 */
+    .text-flow {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .text-flow::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.3) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: rotate(30deg);
+      animation: textFlow 6s infinite;
+    }
+    
+    @keyframes textFlow {
+      0% { transform: translateX(-100%) rotate(30deg); }
+      100% { transform: translateX(100%) rotate(30deg); }
+    }
+    
+    /* 粒子背景容器 */
+    #particle-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    /* 浮动物品动画 */
+    .floating-item {
+      animation: floatItem 15s ease-in-out infinite;
+    }
+    
+    @keyframes floatItem {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 0.6; }
+      25% { transform: translate(20px, -15px) rotate(5deg); opacity: 0.9; }
+      50% { transform: translate(0, -30px) rotate(0deg); opacity: 0.6; }
+      75% { transform: translate(-20px, -15px) rotate(-5deg); opacity: 0.8; }
+      100% { transform: translate(0, 0) rotate(0deg); opacity: 0.6; }
+    }
+  </style>
+</head>
+
+<body class="bg-cyber-dark text-cyber-textLight font-cyber cyber-grid noise-bg min-h-screen animate-grid-move">
+  <!-- 粒子背景容器 -->
+  <div id="particle-container"></div>
+  
+  <!-- 动态背景装饰 -->
+  <div class="bg-decor bg-minecraft-glow w-96 h-96 top-20 left-10 animate-pulse-slow animate-color-shift"></div>
+  <div class="bg-decor bg-cyber-purple w-80 h-80 top-40 right-20 animate-pulse-slow" style="animation-delay: 1s"></div>
+  <div class="bg-decor bg-minecraft-blue w-72 h-72 bottom-20 left-1/3 animate-pulse-slow" style="animation-delay: 2s"></div>
+  <div class="bg-decor bg-cyber-neonPink w-64 h-64 bottom-40 right-1/4 animate-pulse-fast" style="animation-delay: 0.5s"></div>
+  <div class="bg-decor bg-cyber-neonYellow w-56 h-56 top-1/3 right-1/5 animate-pulse-fast" style="animation-delay: 1.5s"></div>
+  
+  <!-- 浮动装饰物品 -->
+  <div class="floating-item text-4xl text-minecraft-gold animate-spin-slow" style="top: 10%; left: 85%;">
+    <i class="fa fa-diamond"></i>
+  </div>
+  <div class="floating-item text-3xl text-minecraft-redstone animate-spin-slow" style="top: 30%; left: 5%; animation-delay: 2s;">
+    <i class="fa fa-bolt"></i>
+  </div>
+  <div class="floating-item text-4xl text-cyber-purple animate-spin-slow" style="top: 60%; right: 15%; animation-delay: 4s;">
+    <i class="fa fa-star"></i>
+  </div>
+  <div class="floating-item text-3xl text-minecraft-glow animate-spin-slow" style="top: 80%; left: 40%; animation-delay: 1s;">
+    <i class="fa fa-compass"></i>
+  </div>
+  
+  <!-- 浮动装饰元素 -->
+  <div class="hidden-block block-diamond pixel-corners animate-float-random" style="top: 15%; right: 5%; opacity: 0.8;"></div>
+  <div class="hidden-block block-redstone pixel-corners animate-float-random" style="top: 65%; left: 8%; opacity: 0.8;"></div>
+  <div class="hidden-block block-gold pixel-corners animate-float-random" style="top: 35%; right: 25%; opacity: 0.8;"></div>
+  <div class="hidden-block block-nether pixel-corners animate-float-random" style="top: 50%; left: 45%; opacity: 0.8;"></div>
+  <div class="hidden-block block-end pixel-corners animate-float-random" style="top: 20%; left: 30%; opacity: 0.8;"></div>
+  
+  <!-- 导航栏 -->
+  <nav class="fixed w-full z-50 bg-cyber-dark/80 backdrop-blur-md border-b border-minecraft-glow/30 transition-all duration-300 animate-border-pulse">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <div class="flex items-center space-x-2">
+        <div class="w-10 h-10 bg-minecraft-green pixel-corners flex items-center justify-center animate-pulse-scale animate-spin-slow">
+          <span class="font-minecraft text-cyber-dark text-xl">S</span>
+        </div>
+        <h1 class="text-2xl font-bold text-cyber-textLight animate-text-flicker">
+          <span class="text-minecraft-glow text-shadow-cyber font-minecraft text-flow">石砖云</span>服务器
+        </h1>
+      </div>
+      
+      <div class="hidden md:flex space-x-6">
+        <a href="#about" class="hover:text-minecraft-glow transition-colors duration-300 relative group animate-pulse-slow" style="animation-duration: 4s">
+          关于服务器
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-minecraft-glow transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#features" class="hover:text-minecraft-glow transition-colors duration-300 relative group animate-pulse-slow" style="animation-duration: 5s; animation-delay: 0.5s">
+          特色玩法
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-minecraft-glow transition-all duration-300 group-hover:w-full"></span>
+        </a>
+      </div>
+      
+      <div class="flex space-x-3 items-center">
+        <!-- "不要点我！！！"按钮 -->
+        <button id="dontClickBtn" class="bg-minecraft-warning/10 hover:bg-minecraft-warning/20 text-minecraft-warning border border-minecraft-warning/50 px-4 py-2 rounded-sm blocky-border transition-all duration-300 hover:animate-glow-warning hover:animate-shake btn-hover-effect font-bold animate-pulse-fast">
+          不要点我！！！
+        </button>
+        
+        <button id="joinBtn" class="bg-minecraft-glow/10 hover:bg-minecraft-glow/20 text-minecraft-glow border border-minecraft-glow/50 px-4 py-2 rounded-sm blocky-border transition-all duration-300 hover:animate-glow btn-hover-effect animate-pulse-slow">
+          加入我们
+        </button>
+        <button id="communityBtn" class="bg-cyber-purple/10 hover:bg-cyber-purple/20 text-cyber-purple border border-cyber-purple/50 px-4 py-2 rounded-sm blocky-border transition-all duration-300 btn-hover-effect hover:animate-glow-pink animate-pulse-slow" style="animation-delay: 0.3s">
+          交流社区
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 英雄区域 -->
+  <header class="pt-28 pb-16 md:pt-40 md:pb-24 relative overflow-hidden">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col md:flex-row items-center">
+        <div class="md:w-1/2 mb-10 md:mb-0 z-10 animate-on-scroll" data-delay="0" data-animation="fade-in-up">
+          <h1 class="text-[clamp(2.5rem,5vw,4rem)] font-bold leading-tight mb-6">
+            <span class="block text-cyber-textLight animate-text-flicker">欢迎来到</span>
+            <span class="text-minecraft-glow text-shadow-cyber font-minecraft relative inline-block animate-pulse-scale">
+              石砖云服务器
+              <span class="absolute inset-0 bg-minecraft-glow/10 animate-pulse-slow rounded-sm"></span>
+            </span>
+          </h1>
+          <p class="text-lg md:text-xl mb-8 text-gray-300 max-w-lg animate-text-flicker" style="animation-duration: 4s">
+            搭载AMD 9800X3D处理器的高性能服务器，为你带来1.21.8版本无规则世界的极致流畅体验，释放无限创造力。
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <button id="joinBtn2" class="bg-minecraft-glow/20 hover:bg-minecraft-glow/30 text-white px-6 py-3 rounded-sm blocky-border transition-all duration-300 hover:animate-glow text-lg font-semibold flex items-center btn-hover-effect animate-pulse-slow group">
+              <i class="fa fa-server mr-2 animate-spin-slow group-hover:animate-spin-fast"></i> 立即加入
+            </button>
+            <button id="communityBtn2" class="bg-transparent hover:bg-cyber-purple/20 text-cyber-purple border border-cyber-purple/50 px-6 py-3 rounded-sm blocky-border transition-all duration-300 text-lg font-semibold flex items-center btn-hover-effect hover:animate-glow-pink animate-pulse-slow" style="animation-delay: 0.5s">
+              <i class="fa fa-comments mr-2 animate-spin-slow" style="animation-duration: 10s"></i> 加入社区
+            </button>
+          </div>
+        </div>
+        
+        <div class="md:w-1/2 relative animate-on-scroll" data-delay="300" data-animation="fade-in-right">
+          <div class="w-full max-w-md mx-auto relative animate-float-random">
+            <img src="https://picsum.photos/id/169/600/400" alt="我的世界服务器预览" class="w-full h-auto rounded-sm blocky-border border-minecraft-glow/30 shadow-lg shadow-minecraft-glow/10 transform hover:scale-[1.05] transition-transform duration-500 animate-border-pulse">
+            <div class="absolute -top-4 -right-4 bg-minecraft-green text-cyber-dark px-3 py-1 rounded-sm blocky-border font-minecraft text-sm animate-pulse-fast">
+              1.21.8
+            </div>
+            <div class="absolute -bottom-3 -left-3 bg-minecraft-gold text-cyber-dark px-2 py-1 rounded-sm blocky-border font-minecraft text-xs animate-float">
+              AMD 9800X3D 驱动
+            </div>
+          </div>
+          
+          <!-- 装饰性方块元素 -->
+          <div class="absolute -top-10 -left-10 w-16 h-16 block-dirt pixel-corners animate-float-fast"></div>
+          <div class="absolute -bottom-5 -right-5 w-12 h-12 block-stone pixel-corners animate-float-slow"></div>
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-minecraft-glow/10 rounded-full blur-xl animate-pulse-slow"></div>
+          <div class="absolute top-1/4 right-1/4 w-24 h-24 bg-cyber-neonPink/10 rounded-full blur-xl animate-pulse-fast"></div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 背景装饰 -->
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+      <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-minecraft-glow/5 rounded-full blur-3xl animate-pulse-slow"></div>
+      <div class="absolute bottom-1/3 right-1/3 w-80 h-80 bg-cyber-purple/5 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 1.5s"></div>
+      <div class="absolute top-2/3 left-1/4 w-72 h-72 bg-cyber-neonPink/5 rounded-full blur-3xl animate-pulse-fast" style="animation-delay: 0.8s"></div>
+    </div>
+  </header>
+
+  <!-- 关于服务器 -->
+  <section id="about" class="py-16 relative">
+    <div class="container mx-auto px-4">
+      <div class="max-w-3xl mx-auto text-center mb-16 animate-on-scroll" data-delay="0" data-animation="fade-in-up">
+        <h2 class="text-3xl md:text-4xl font-bold mb-6 text-cyber-textLight">
+          <span class="text-minecraft-glow text-shadow-cyber animate-pulse-slow">#</span> 关于我们的服务器
+        </h2>
+        <p class="text-lg text-gray-300 animate-text-flicker" style="animation-duration: 5s">石砖云服务器搭载顶级硬件，提供无规则自由环境，结合原版体验与极致性能，打造纯粹游戏乐趣。</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-cyber-dark/50 border border-minecraft-glow/20 rounded-sm blocky-border p-6 hover:border-minecraft-glow/50 transition-all duration-300 hover:shadow-lg hover:shadow-minecraft-glow/10 animate-on-scroll transform hover:-rotate-1 hover:scale-105 transition-all duration-500" data-delay="100" data-animation="fade-in-up">
+          <div class="w-14 h-14 bg-minecraft-glow/10 rounded-sm blocky-border flex items-center justify-center mb-4 transform hover:rotate-12 transition-transform duration-300 animate-spin-slow" style="animation-duration: 15s">
+            <i class="fa fa-rocket text-2xl text-minecraft-glow"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3 text-cyber-textLight animate-text-flicker">原版体验</h3>
+          <p class="text-gray-400">基于1.21.8原版客户端，保留最纯粹的我的世界玩法，无多余插件干扰，原汁原味的游戏体验。</p>
+        </div>
+        
+        <div class="bg-cyber-dark/50 border border-minecraft-glow/20 rounded-sm blocky-border p-6 hover:border-minecraft-glow/50 transition-all duration-300 hover:shadow-lg hover:shadow-minecraft-glow/10 animate-on-scroll transform hover:rotate-1 hover:scale-105 transition-all duration-500" data-delay="200" data-animation="fade-in-up">
+          <div class="w-14 h-14 bg-minecraft-glow/10 rounded-sm blocky-border flex items-center justify-center mb-4 transform hover:rotate-12 transition-transform duration-300 animate-spin-slow" style="animation-duration: 12s; animation-delay: 0.5s">
+            <i class="fa fa-users text-2xl text-minecraft-glow"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3 text-cyber-textLight animate-text-flicker" style="animation-delay: 0.3s">玩家自治</h3>
+          <p class="text-gray-400">没有管理员过多干预，玩家自主决定游戏规则，形成独特的社区生态，自由发展游戏秩序。</p>
+        </div>
+        
+        <div class="bg-cyber-dark/50 border border-minecraft-glow/20 rounded-sm blocky-border p-6 hover:border-minecraft-glow/50 transition-all duration-300 hover:shadow-lg hover:shadow-minecraft-glow/10 animate-on-scroll transform hover:-rotate-1 hover:scale-105 transition-all duration-500" data-delay="300" data-animation="fade-in-up">
+          <div class="w-14 h-14 bg-minecraft-glow/10 rounded-sm blocky-border flex items-center justify-center mb-4 transform hover:rotate-12 transition-transform duration-300 animate-spin-slow" style="animation-duration: 18s; animation-delay: 1s">
+            <i class="fa fa-microchip text-2xl text-minecraft-glow"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3 text-cyber-textLight animate-text-flicker" style="animation-delay: 0.6s">顶级性能</h3>
+          <p class="text-gray-400">搭载AMD 9800X3D处理器，8核16线程高频性能，确保百人同服无卡顿，红石机械流畅运行，最低延迟体验。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 特色玩法（无规则特色） -->
+  <section id="features" class="py-16 bg-cyber-dark/80 relative">
+    <div class="container mx-auto px-4">
+      <div class="max-w-3xl mx-auto text-center mb-16 animate-on-scroll" data-delay="0" data-animation="fade-in-up">
+        <h2 class="text-3xl md:text-4xl font-bold mb-6 text-cyber-textLight">
+          <span class="text-cyber-purple text-shadow-pink animate-pulse-slow">#</span> 无规则特色
+        </h2>
+        <p class="text-lg text-gray-300 animate-text-flicker" style="animation-duration: 6s">我们的服务器没有预设规则，一切由玩家创造，这里是自由的游戏天地。</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+        <div class="flex gap-6 animate-on-scroll group" data-delay="100" data-animation="fade-in-left">
+          <div class="w-20 h-20 flex-shrink-0 bg-cyber-purple/10 rounded-sm blocky-border flex items-center justify-center transform hover:scale-110 transition-transform duration-300 animate-spin-slow group-hover:animate-spin-fast" style="animation-duration: 20s">
+            <i class="fa fa-ban text-3xl text-cyber-purple"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold mb-3 text-cyber-textLight animate-text-flicker">无规则限制</h3>
+            <p class="text-gray-400">没有固定规则束缚，没有任务要求，你可以完全按照自己的意愿进行游戏。</p>
+          </div>
+        </div>
+        
+        <div class="flex gap-6 animate-on-scroll group" data-delay="200" data-animation="fade-in-right">
+          <div class="w-20 h-20 flex-shrink-0 bg-cyber-purple/10 rounded-sm blocky-border flex items-center justify-center transform hover:scale-110 transition-transform duration-300 animate-spin-slow group-hover:animate-spin-fast" style="animation-duration: 17s; animation-delay: 0.3s">
+            <i class="fa fa-hand-peace-o text-3xl text-cyber-purple"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold mb-3 text-cyber-textLight animate-text-flicker" style="animation-delay: 0.2s">玩家自主</h3>
+            <p class="text-gray-400">玩家之间自主形成秩序，合作或对抗全凭自愿，没有强制的游戏方式。</p>
+          </div>
+        </div>
+        
+        <div class="flex gap-6 animate-on-scroll group" data-delay="300" data-animation="fade-in-left">
+          <div class="w-20 h-20 flex-shrink-0 bg-cyber-purple/10 rounded-sm blocky-border flex items-center justify-center transform hover:scale-110 transition-transform duration-300 animate-spin-slow group-hover:animate-spin-fast" style="animation-duration: 14s; animation-delay: 0.6s">
+            <i class="fa fa-hammer text-3xl text-cyber-purple"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold mb-3 text-cyber-textLight animate-text-flicker" style="animation-delay: 0.4s">自由建造与破坏</h3>
+            <p class="text-gray-400">没有领地保护，你可以建造宏伟建筑，也可能见证他人的创意，一切皆有可能。</p>
+          </div>
+        </div>
+        
+        <div class="flex gap-6 animate-on-scroll group" data-delay="400" data-animation="fade-in-right">
+          <div class="w-20 h-20 flex-shrink-0 bg-cyber-purple/10 rounded-sm blocky-border flex items-center justify-center transform hover:scale-110 transition-transform duration-300 animate-spin-slow group-hover:animate-spin-fast" style="animation-duration: 19s; animation-delay: 0.9s">
+            <i class="fa fa-random text-3xl text-cyber-purple"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold mb-3 text-cyber-textLight animate-text-flicker" style="animation-delay: 0.8s">无限可能</h3>
+            <p class="text-gray-400">没有预设的游戏目标，每个玩家都可以定义自己的玩法，创造独特体验。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 加入号召 -->
+  <section class="py-20 relative overflow-hidden">
+    <div class="container mx-auto px-4 relative z-10">
+      <div class="max-w-4xl mx-auto bg-gradient-to-r from-cyber-dark via-cyber-dark/80 to-cyber-dark border border-minecraft-glow/30 rounded-sm blocky-border p-8 md:p-12 text-center animate-on-scroll animate-float-slow" data-delay="0" data-animation="fade-in-up">
+        <div class="flex flex-col md:flex-row items-center justify-center gap-4 mb-6">
+          <h2 class="text-3xl md:text-4xl font-bold text-cyber-textLight relative inline-block animate-text-flicker">
+            体验 AMD 9800X3D 带来的流畅世界
+          </h2>
+          <!-- 新增的AMD官网跳转按钮 -->
+          <a href="https://www.amd.com/zh-cn/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9800x3d.html" target="_blank" rel="noopener noreferrer" class="bg-cyber-blue/20 hover:bg-cyber-blue/30 text-cyber-blue border border-cyber-blue/50 px-4 py-2 rounded-sm blocky-border transition-all duration-300 hover:animate-glow btn-hover-effect text-sm md:text-base font-semibold flex items-center group">
+            <i class="fa fa-external-link mr-2 animate-spin-slow group-hover:animate-spin-fast" style="animation-duration: 15s"></i> 查看处理器详情
+          </a>
+        </div>
+        <p class="text-lg text-gray-300 mb-8 max-w-2xl mx-auto animate-text-flicker" style="animation-duration: 7s">
+          顶级硬件加持的无规则服务器，告别卡顿与延迟，与其他玩家一起创造属于你们的独特游戏世界。
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <button id="joinBtn3" class="bg-minecraft-glow/20 hover:bg-minecraft-glow/30 text-white px-8 py-4 rounded-sm blocky-border transition-all duration-300 hover:animate-glow text-lg font-semibold btn-hover-effect animate-pulse-slow group" style="animation-play-state: paused; hover:animation-play-state: running">
+            <i class="fa fa-server mr-2 animate-spin-slow group-hover:animate-spin-fast"></i> 立即加入服务器
+          </button>
+          <button id="communityBtn3" class="bg-transparent hover:bg-cyber-purple/20 text-cyber-purple border border-cyber-purple/50 px-8 py-4 rounded-sm blocky-border transition-all duration-300 text-lg font-semibold btn-hover-effect hover:animate-glow-pink animate-pulse-slow" style="animation-delay: 0.4s">
+            加入QQ交流群
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 背景装饰 -->
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+      <div class="absolute bottom-0 right-0 w-96 h-96 bg-cyber-purple/5 rounded-full blur-3xl animate-pulse-slow"></div>
+      <div class="absolute top-1/3 left-1/4 w-80 h-80 bg-cyber-neonYellow/5 rounded-full blur-3xl animate-pulse-fast" style="animation-delay: 0.7s"></div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="bg-cyber-dark/90 border-t border-minecraft-glow/20 py-10 animate-border-pulse">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="mb-6 md:mb-0 animate-on-scroll" data-delay="0" data-animation="fade-in-up">
+          <div class="flex items-center space-x-2 mb-2">
+            <div class="w-8 h-8 bg-minecraft-green pixel-corners flex items-center justify-center animate-spin-slow" style="animation-duration: 25s">
+              <span class="font-minecraft text-cyber-dark text-sm">S</span>
+            </div>
+            <h3 class="text-xl font-bold text-cyber-textLight animate-text-flicker">
+              <span class="text-minecraft-glow">石砖云</span>服务器
+            </h3>
+          </div>
+          <p class="text-gray-500 text-sm animate-pulse-slow">© 2023 石砖云服务器 版权所有</p>
+        </div>
+        
+        <div class="flex space-x-6 animate-on-scroll" data-delay="200" data-animation="fade-in-up">
+          <a href="#" class="text-gray-400 hover:text-minecraft-glow transition-colors transform hover:scale-150 transition-transform duration-300 animate-pulse-slow" style="animation-duration: 6s">
+            <i class="fa fa-qq text-xl"></i>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-minecraft-glow transition-colors transform hover:scale-150 transition-transform duration-300 animate-pulse-slow" style="animation-duration: 7s; animation-delay: 0.2s">
+            <i class="fa fa-youtube-play text-xl"></i>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-minecraft-glow transition-colors transform hover:scale-150 transition-transform duration-300 animate-pulse-slow" style="animation-duration: 8s; animation-delay: 0.4s">
+            <i class="fa fa-bilibili text-xl"></i>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-minecraft-glow transition-colors transform hover:scale-150 transition-transform duration-300 animate-pulse-slow" style="animation-duration: 9s; animation-delay: 0.6s">
+            <i class="fa fa-github text-xl"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 服务器信息弹窗 -->
+  <div id="serverInfoModal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 hidden">
+    <div class="bg-cyber-dark border-2 border-minecraft-glow rounded-sm blocky-border p-6 md:p-8 max-w-md w-full mx-4 pop-in animate-border-pulse">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="text-2xl font-bold text-cyber-textLight animate-text-flicker">加入服务器</h3>
+        <button id="closeServerModal" class="text-gray-400 hover:text-white transition-transform hover:scale-125">
+          <i class="fa fa-times text-xl"></i>
+        </button>
+      </div>
+      
+      <div class="space-y-4">
+        <div>
+          <label class="block text-gray-400 mb-1">服务器版本</label>
+          <div class="bg-cyber-dark/80 border border-minecraft-glow/30 rounded-sm p-3 font-minecraft text-minecraft-glow animate-pulse-slow">
+            1.21.8 原版客户端
+          </div>
+        </div>
+        
+        <div>
+          <label class="block text-gray-400 mb-1">服务器配置</label>
+          <div class="bg-cyber-dark/80 border border-minecraft-glow/30 rounded-sm p-3 font-minecraft text-cyber-textLight flex justify-between items-center animate-pulse-slow" style="animation-delay: 0.3s">
+            <span>AMD 9800X3D 处理器</span>
+          </div>
+        </div>
+        
+        <div>
+          <label class="block text-gray-400 mb-1">服务器IP</label>
+          <div class="bg-cyber-dark/80 border border-minecraft-glow/30 rounded-sm p-3 font-minecraft text-cyber-textLight flex justify-between items-center animate-pulse-slow" style="animation-delay: 0.5s">
+            <span id="serverIp">pm.rainplay.cn:48857</span>
+            <button id="copyIpBtn" class="text-minecraft-glow hover:text-white transition-colors transform hover:scale-125">
+              <i class="fa fa-copy"></i> 复制
+            </button>
+          </div>
+        </div>
+        
+        <div class="mt-6">
+          <button id="closeServerModal2" class="w-full bg-minecraft-glow/20 hover:bg-minecraft-glow/30 text-white py-3 rounded-sm blocky-border transition-all duration-300 btn-hover-effect animate-pulse-slow">
+            知道了
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 社区信息弹窗 -->
+  <div id="communityModal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 hidden">
+    <div class="bg-cyber-dark border-2 border-cyber-purple rounded-sm blocky-border p-6 md:p-8 max-w-md w-full mx-4 pop-in animate-border-pulse">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="text-2xl font-bold text-cyber-textLight animate-text-flicker">加入交流社区</h3>
+        <button id="closeCommunityModal" class="text-gray-400 hover:text-white transition-transform hover:scale-125">
+          <i class="fa fa-times text-xl"></i>
+        </button>
+      </div>
+      
+      <div class="space-y-6">
+        <div class="text-center">
+          <p class="text-gray-300 mb-4 animate-text-flicker" style="animation-duration: 4s">加入我们的官方QQ群，与其他玩家交流互动</p>
+          <div class="bg-cyber-dark/80 border border-cyber-purple/30 rounded-sm p-4 font-minecraft text-2xl text-cyber-purple mb-4 animate-pulse-fast">
+            743198122
+          </div>
+          <div class="flex justify-center">
+            <button id="copyQqBtn" class="bg-cyber-purple/20 hover:bg-cyber-purple/30 text-cyber-purple px-6 py-2 rounded-sm blocky-border transition-all duration-300 btn-hover-effect hover:animate-glow-pink">
+              <i class="fa fa-copy mr-2"></i> 复制群号
+            </button>
+          </div>
+        </div>
+        
+        <div class="mt-4">
+          <button id="closeCommunityModal2" class="w-full bg-transparent hover:bg-cyber-purple/20 text-cyber-purple border border-cyber-purple/50 py-3 rounded-sm blocky-border transition-all duration-300 btn-hover-effect animate-pulse-slow">
+            知道了
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- "你为什么要点！！！"弹窗 -->
+  <div id="whyClickModal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 hidden">
+    <div class="bg-cyber-dark border-4 border-minecraft-warning rounded-sm blocky-border p-6 md:p-8 max-w-md w-full mx-4 pop-in animate-shake animate-border-pulse">
+      <div class="flex justify-end mb-6">
+        <button id="closeWhyClickModal" class="text-minecraft-warning hover:text-white transition-colors transform hover:scale-150 animate-pulse-fast">
+          <i class="fa fa-times text-3xl"></i>
+        </button>
+      </div>
+      
+      <div class="text-center space-y-6">
+        <h3 class="text-3xl md:text-5xl font-bold text-minecraft-warning text-shadow-warning animate-pulse-fast animate-text-flicker">
+          你为什么要点！！！
+        </h3>
+        <p class="text-gray-300 text-xl animate-pulse-slow">都说了不要点了嘛！</p>
+        <div class="w-24 h-24 mx-auto block-redstone pixel-corners animate-float-random"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 彩蛋方块 - 这些是隐藏的可点击方块 -->
+  <div class="hidden-block block-dirt pixel-corners" style="top: 30%; left: 5%"></div>
+  <div class="hidden-block block-stone pixel-corners" style="top: 60%; right: 8%"></div>
+  <div class="hidden-block block-grass pixel-corners" style="top: 45%; right: 15%"></div>
+  <div class="hidden-block block-wood pixel-corners" style="top: 75%; left: 10%"></div>
+  <div class="hidden-block block-gold pixel-corners" style="top: 25%; right: 20%"></div>
+  <div class="hidden-block block-diamond pixel-corners" style="top: 65%; left: 18%"></div>
+  <div class="hidden-block block-redstone pixel-corners" style="top: 40%; left: 85%"></div>
+  <div class="hidden-block block-nether pixel-corners" style="top: 10%; left: 25%"></div>
+  <div class="hidden-block block-end pixel-corners" style="top: 80%; right: 30%"></div>
+  
+  <!-- 音效元素 -->
+  <audio id="clickSound" preload="auto">
+    <source src="https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="breakSound" preload="auto">
+    <source src="https://assets.mixkit.co/sfx/preview/mixkit-unlocking-563.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="scrollSound" preload="auto">
+    <source src="https://assets.mixkit.co/sfx/preview/mixkit-soft-click-1123.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="warningSound" preload="auto">
+    <source src="https://assets.mixkit.co/sfx/preview/mixkit-alarm-digital-clock-beep-989.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="particleSound" preload="auto">
+    <source src="https://assets.mixkit.co/sfx/preview/mixkit-arcade-game-jump-coin-216.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="hoverSound" preload="auto">
+    <source src="https://assets.mixkit.co/sfx/preview/mixkit-cursor-select-click-1109.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // 粒子效果生成
+    function createParticles() {
+      const container = document.getElementById('particle-container');
+      const particleCount = 80; // 增加粒子数量
+      const colors = [
+        'rgba(0, 255, 255, 0.5)',
+        'rgba(157, 78, 221, 0.5)',
+        'rgba(255, 0, 255, 0.5)',
+        'rgba(255, 255, 0, 0.5)',
+        'rgba(255, 58, 58, 0.5)'
+      ];
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        
+        // 随机大小
+        const size = Math.random() * 5 + 1;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        
+        // 随机颜色
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        particle.style.backgroundColor = color;
+        
+        // 随机初始位置
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.top = `${Math.random() * 100}%`;
+        
+        // 随机动画
+        const animationDuration = Math.random() * 20 + 10;
+        const delay = Math.random() * 5;
+        
+        particle.style.animation = `floatRandom ${animationDuration}s ease-in-out ${delay}s infinite, sparkle 2s ease-in-out ${Math.random() * 3}s infinite`;
+        
+        container.appendChild(particle);
+      }
+    }
+    
+    // 滚动动画触发 - 改进版
+    function handleScrollAnimations() {
+      const scrollElements = document.querySelectorAll('.animate-on-scroll');
+      const scrollSound = document.getElementById('scrollSound');
+      let soundPlayed = false;
+      
+      scrollElements.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+        const elementVisible = 150;
+        const delay = element.getAttribute('data-delay') || 0;
+        const animation = element.getAttribute('data-animation') || 'fade-in-up';
+        
+        if (elementTop < window.innerHeight - elementVisible) {
+          // 使用类名控制可见性，而不是直接添加动画类
+          element.classList.add('visible');
+          
+          // 添加元素特定动画
+          if (animation.includes('fade-in-up')) {
+            element.style.animation = `fadeInUp 0.8s ease-out ${delay/1000}s forwards`;
+          } else if (animation.includes('fade-in-left')) {
+            element.style.animation = `fadeInLeft 0.8s ease-out ${delay/1000}s forwards`;
+          } else if (animation.includes('fade-in-right')) {
+            element.style.animation = `fadeInRight 0.8s ease-out ${delay/1000}s forwards`;
+          } else if (animation.includes('slide-in')) {
+            element.style.animation = `slideIn 0.8s ease-out ${delay/1000}s forwards`;
+          }
+          
+          // 只播放一次滚动音效
+          if (!soundPlayed) {
+            scrollSound.currentTime = 0;
+            scrollSound.volume = 0.3;
+            scrollSound.play().catch(e => console.log('音效播放失败:', e));
+            soundPlayed = true;
+          }
+        }
+      });
+    }
+    
+    // 添加鼠标跟踪粒子效果
+    function createTrailParticles(x, y) {
+      const container = document.getElementById('particle-container');
+      const particleCount = 5;
+      const colors = [
+        'rgba(0, 255, 255, 0.7)',
+        'rgba(157, 78, 221, 0.7)',
+        'rgba(255, 0, 255, 0.7)'
+      ];
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        
+        // 随机大小
+        const size = Math.random() * 4 + 1;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        
+        // 随机颜色
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        particle.style.backgroundColor = color;
+        
+        // 位置
+        particle.style.left = `${x}px`;
+        particle.style.top = `${y}px`;
+        
+        // 轨迹动画
+        const angle = (Math.random() * Math.PI * 2);
+        const distance = Math.random() * 20 + 10;
+        const duration = Math.random() * 1 + 0.5;
+        
+        particle.style.animation = `trail ${duration}s ease-out forwards`;
+        
+        // 动态生成轨迹关键帧
+        const style = document.createElement('style');
+        style.textContent = `
+          @keyframes trail {
+            0% { transform: translate(0, 0); opacity: 1; }
+            100% { transform: translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px); opacity: 0; }
+          }
+        `;
+        document.head.appendChild(style);
+        
+        container.appendChild(particle);
+        
+        // 移除粒子
+        setTimeout(() => {
+          particle.remove();
+          style.remove();
+        }, duration * 1000);
+      }
+    }
+    
+    // 初始加载时检查
+    window.addEventListener('load', () => {
+      // 创建粒子效果
+      createParticles();
+      
+      handleScrollAnimations();
+      
+      // 显示隐藏的方块彩蛋
+      setTimeout(() => {
+        const hiddenBlocks = document.querySelectorAll('.hidden-block');
+        hiddenBlocks.forEach((block, index) => {
+          setTimeout(() => {
+            block.style.opacity = '1';
+          }, index * 500);
+        });
+      }, 1000);
+      
+      // 添加鼠标跟踪效果
+      document.addEventListener('mousemove', (e) => {
+        // 控制粒子生成频率
+        if (Math.random() > 0.7) {
+          createTrailParticles(e.clientX, e.clientY);
+        }
+      });
+      
+      // 为按钮添加悬停音效
+      const buttons = document.querySelectorAll('button, a');
+      buttons.forEach(btn => {
+        btn.addEventListener('mouseenter', () => {
+          const hoverSound = document.getElementById('hoverSound');
+          hoverSound.currentTime = 0;
+          hoverSound.volume = 0.2;
+          hoverSound.play().catch(e => console.log('音效播放失败:', e));
+        });
+      });
+    });
+    
+    // 滚动时检查
+    window.addEventListener('scroll', handleScrollAnimations);
+    
+    // 方块点击彩蛋
+    document.querySelectorAll('.hidden-block').forEach(block => {
+      block.addEventListener('click', () => {
+        // 播放破碎音效
+        const breakSound = document.getElementById('breakSound');
+        const particleSound = document.getElementById('particleSound');
+        breakSound.currentTime = 0;
+        particleSound.currentTime = 0;
+        breakSound.play().catch(e => console.log('音效播放失败:', e));
+        particleSound.play().catch(e => console.log('音效播放失败:', e));
+        
+        // 添加破碎动画
+        block.classList.add('break-animation');
+        
+        // 创建爆炸粒子效果
+        createExplosionParticles(block.getBoundingClientRect().left, block.getBoundingClientRect().top);
+        
+        // 移除元素
+        setTimeout(() => {
+          block.remove();
+        }, 500);
+        
+        // 随机位置生成新的方块
+        setTimeout(() => {
+          const newBlock = document.createElement('div');
+          newBlock.className = 'hidden-block pixel-corners';
+          
+          // 随机方块类型
+          const blockTypes = [
+            'block-dirt', 'block-stone', 'block-grass', 'block-wood', 
+            'block-gold', 'block-diamond', 'block-redstone', 'block-nether', 'block-end'
+          ];
+          const randomType = blockTypes[Math.floor(Math.random() * blockTypes.length)];
+          newBlock.classList.add(randomType);
+          
+          // 随机动画速度
+          const animations = ['animate-float', 'animate-float-fast', 'animate-float-slow', 'animate-float-random', 'animate-float-diagonal'];
+          newBlock.classList.add(animations[Math.floor(Math.random() * animations.length)]);
+          
+          // 随机位置
+          const randomTop = Math.floor(Math.random() * 80) + 10; // 10% - 90%
+          const randomLeft = Math.floor(Math.random() * 80) + 10; // 10% - 90%
+          newBlock.style.top = `${randomTop}%`;
+          newBlock.style.left = `${randomLeft}%`;
+          
+          // 添加点击事件
+          newBlock.addEventListener('click', function() {
+            breakSound.currentTime = 0;
+            particleSound.currentTime = 0;
+            breakSound.play().catch(e => console.log('音效播放失败:', e));
+            particleSound.play().catch(e => console.log('音效播放失败:', e));
+            this.classList.add('break-animation');
+            createExplosionParticles(this.getBoundingClientRect().left, this.getBoundingClientRect().top);
+            setTimeout(() => this.remove(), 500);
+          });
+          
+          document.body.appendChild(newBlock);
+          
+          // 淡入效果
+          setTimeout(() => {
+            newBlock.style.opacity = '1';
+          }, 100);
+        }, 1000);
+      });
+    });
+    
+    // 创建爆炸粒子效果
+    function createExplosionParticles(x, y) {
+      const container = document.getElementById('particle-container');
+      const particleCount = 30; // 增加爆炸粒子数量
+      const colors = [
+        'rgba(0, 255, 255, 0.7)',
+        'rgba(157, 78, 221, 0.7)',
+        'rgba(255, 0, 255, 0.7)',
+        'rgba(255, 255, 0, 0.7)',
+        'rgba(255, 58, 58, 0.7)'
+      ];
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        
+        // 随机大小
+        const size = Math.random() * 8 + 2;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        
+        // 随机颜色
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        particle.style.backgroundColor = color;
+        
+        // 位置
+        particle.style.left = `${x + 20}px`;
+        particle.style.top = `${y + 20}px`;
+        
+        // 爆炸动画
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 15 + 5; // 增加爆炸速度范围
+        const duration = Math.random() * 1 + 0.5;
+        
+        particle.style.animation = `explode ${duration}s ease-out forwards`;
+        
+        // 动态生成爆炸关键帧
+        const style = document.createElement('style');
+        style.textContent = `
+          @keyframes explode {
+            0% { transform: translate(0, 0); opacity: 1; }
+            100% { transform: translate(${Math.cos(angle) * speed}px, ${Math.sin(angle) * speed}px); opacity: 0; }
+          }
+        `;
+        document.head.appendChild(style);
+        
+        container.appendChild(particle);
+        
+        // 移除粒子
+        setTimeout(() => {
+          particle.remove();
+          style.remove();
+        }, duration * 1000);
+      }
+    }
+    
+    // 模态框控制
+    const serverModal = document.getElementById('serverInfoModal');
+    const communityModal = document.getElementById('communityModal');
+    const whyClickModal = document.getElementById('whyClickModal');
+    const clickSound = document.getElementById('clickSound');
+    const warningSound = document.getElementById('warningSound');
+    
+    // "不要点我"按钮事件
+    document.getElementById('dontClickBtn').addEventListener('click', () => {
+      warningSound.currentTime = 0;
+      warningSound.volume = 0.5;
+      warningSound.play().catch(e => console.log('音效播放失败:', e));
+      whyClickModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      
+      // 添加屏幕抖动效果
+      document.body.classList.add('animate-shake');
+      setTimeout(() => {
+        document.body.classList.remove('animate-shake');
+      }, 500);
+    });
+    
+    // 关闭新增弹窗
+    document.getElementById('closeWhyClickModal').addEventListener('click', () => {
+      clickSound.currentTime = 0;
+      clickSound.play().catch(e => console.log('音效播放失败:', e));
+      whyClickModal.classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    });
+    
+    // 点击新增弹窗外部关闭
+    whyClickModal.addEventListener('click', (e) => {
+      if (e.target === whyClickModal) {
+        whyClickModal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      }
+    });
+    
+    // 加入我们按钮
+    document.querySelectorAll('#joinBtn, #joinBtn2, #joinBtn3').forEach(btn => {
+      btn.addEventListener('click', () => {
+        clickSound.currentTime = 0;
+        clickSound.play().catch(e => console.log('音效播放失败:', e));
+        serverModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    
+    // 交流社区按钮
+    document.querySelectorAll('#communityBtn, #communityBtn2, #communityBtn3').forEach(btn => {
+      btn.addEventListener('click', () => {
+        clickSound.currentTime = 0;
+        clickSound.play().catch(e => console.log('音效播放失败:', e));
+        communityModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    
+    // 关闭服务器模态框
+    document.querySelectorAll('#closeServerModal, #closeServerModal2').forEach(btn => {
+      btn.addEventListener('click', () => {
+        clickSound.currentTime = 0;
+        clickSound.play().catch(e => console.log('音效播放失败:', e));
+        serverModal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      });
+    });
+    
+    // 关闭社区模态框
+    document.querySelectorAll('#closeCommunityModal, #closeCommunityModal2').forEach(btn => {
+      btn.addEventListener('click', () => {
+        clickSound.currentTime = 0;
+        clickSound.play().catch(e => console.log('音效播放失败:', e));
+        communityModal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      });
+    });
+    
+    // 点击模态框外部关闭
+    serverModal.addEventListener('click', (e) => {
+      if (e.target === serverModal) {
+        serverModal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      }
+    });
+    
+    communityModal.addEventListener('click', (e) => {
+      if (e.target === communityModal) {
+        communityModal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      }
+    });
+    
+    // 复制IP
+    document.getElementById('copyIpBtn').addEventListener('click', () => {
+      const ip = document.getElementById('serverIp').textContent;
+      navigator.clipboard.writeText(ip).then(() => {
+        const originalText = copyIpBtn.innerHTML;
+        copyIpBtn.innerHTML = '<i class="fa fa-check mr-2"></i> 已复制';
+        setTimeout(() => {
+          copyIpBtn.innerHTML = originalText;
+        }, 2000);
+      });
+    });
+    
+    // 复制QQ群号
+    document.getElementById('copyQqBtn').addEventListener('click', () => {
+      navigator.clipboard.writeText('743198122').then(() => {
+        const originalText = copyQqBtn.innerHTML;
+        copyQqBtn.innerHTML = '<i class="fa fa-check mr-2"></i> 已复制';
+        setTimeout(() => {
+          copyQqBtn.innerHTML = originalText;
+        }, 2000);
+      });
+    });
+    
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+    
+    // 滚动时导航栏效果
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      if (window.scrollY > 50) {
+        nav.classList.add('py-2');
+        nav.classList.remove('py-3');
+        nav.classList.add('shadow-lg', 'shadow-minecraft-glow/5');
+      } else {
+        nav.classList.add('py-3');
+        nav.classList.remove('py-2');
+        nav.classList.remove('shadow-lg', 'shadow-minecraft-glow/5');
+      }
+    });
+  </script>
+</body>
+</html>
